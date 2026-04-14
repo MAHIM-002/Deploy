@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahim Khan | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      scroll-behavior: smooth;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: #38bdf8;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+    }
+
+    nav a:hover { color: #facc15; }
+
+    section {
+      padding: 100px 50px;
+      min-height: 100vh;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero img {
+      width: 250px;
+      border-radius: 50%;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    h1 { font-size: 48px; color: #38bdf8; }
+    h2 { color: #facc15; margin-bottom: 20px; }
+
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 10px 0;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .skills span {
+      display: inline-block;
+      background: #38bdf8;
+      color: #000;
+      padding: 8px 12px;
+      margin: 5px;
+      border-radius: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #020617;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div><b>Mahim Khan</b></div>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section id="home" class="hero">
+    <div>
+      <h1>Mahim Khan</h1>
+      <p>CSE Student | Future Cybersecurity Specialist</p>
+    </div>
+    <img src="https://via.placeholder.com/250" alt="profile">
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      Detail-oriented Computer Science student with strong knowledge in SQA, Networking and Python.
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <span>SQA</span>
+      <span>Networking</span>
+      <span>Python</span>
+      <span>Machine Learning</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="card">Bus Management System</div>
+    <div class="card">Pneumonia Detection</div>
+    <div class="card">Text Classification</div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      Email: mahimkhan12312@gmail.com <br>
+      Phone: +8801791355417
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Mahim Khan</p>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('section');
+
+    window.addEventListener('scroll', () => {
+      sections.forEach(sec => {
+        const top = window.scrollY;
+        const offset = sec.offsetTop - 200;
+        const height = sec.offsetHeight;
+
+        if (top >= offset && top < offset + height) {
+          sec.style.opacity = 1;
+          sec.style.transform = 'translateY(0)';
+        }
+      });
+    });
+
+    sections.forEach(sec => {
+      sec.style.opacity = 0;
+      sec.style.transform = 'translateY(50px)';
+      sec.style.transition = '0.6s ease';
+    });
+  </script>
+
+</body>
+</html>
